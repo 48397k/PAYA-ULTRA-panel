@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAYA 3X-UI ULTRA</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="layout" id="app" hidden>
+
+<aside class="sidebar">
+    <div class="brand">P<span>AYA</span></div>
+
+    <div class="side-label">CONTROL CENTER</div>
+
+    <a href="#overview">◈ Overview</a>
+    <a href="#clients">♙ Clients</a>
+    <a href="#engine">⚡ Engine</a>
+    <a href="#nodes">▣ Multi Nodes</a>
+    <a href="#subscriptions">⇧ Subscriptions</a>
+    <a href="#settings">⚙ Settings</a>
+
+    <button id="logout" class="logout">Logout</button>
+</aside>
+
+<main class="content">
+
+<header>
+    <div>
+        <h1>Dashboard</h1>
+        <p>PAYA 3X-UI management system</p>
+    </div>
+
+    <div class="online">● SYSTEM ONLINE</div>
+</header>
+
+<section class="stats" id="overview">
+    <div class="stat">
+        <small>Total clients</small>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="stat">
+        <small>Active clients</small>
+        <h2 id="active">0</h2>
+    </div>
+
+    <div class="stat">
+        <small>Total traffic</small>
+        <h2 id="traffic">0 GB</h2>
+    </div>
+
+    <div class="stat">
+        <small>Engine</small>
+        <h2 id="engineStatus">...</h2>
+    </div>
+</section>
+
+<section class="panel" id="clients">
+
+    <div class="panel-head">
+        <div>
+            <h2>Client Management</h2>
+            <p>Create and manage VLESS clients</p>
+        </div>
+
+        <button id="addClient">+ New Client</button>
+    </div>
+
+    <form id="clientForm" hidden>
+        <input id="clientName"
+               placeholder="Client name"
+               maxlength="80"
+               required>
+
+        <input id="clientLimit"
+               type="number"
+               min="0"
+               value="100"
+               placeholder="GB">
+
+        <input id="clientExpiry" type="date">
+
+        <button type="submit">Create</button>
+        <button type="button" id="cancel" class="secondary">
+            Cancel
+        </button>
+    </form>
+
+    <p id="formError"></p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Protocol</th>
+                    <th>UUID</th>
+                    <th>Limit</th>
+                    <th>Usage</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="clientRows">
+                <tr><td colspan="8">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel" id="engine">
+    <h2>Engine Management</h2>
+    <p id="engineInfo">Checking engine...</p>
+
+    <button id="applyEngine">Apply Configuration</button>
+    <p id="engineMessage"></p>
+</section>
+
+<section class="panel" id="nodes">
+    <h2>Multi-Node</h2>
+    <p>Remote nodes require an authenticated and secured agent connection.</p>
+</section>
+
+<section class="panel" id="subscriptions">
+    <h2>Subscriptions</h2>
+    <p>Tokenized JSON subscription endpoints.</p>
+</section>
+
+<section class="panel" id="settings">
+    <h2>System Settings</h2>
+    <p>Backend: Go</p>
+    <p>Storage: JSON</p>
+    <p>Engine: sing-box</p>
+</section>
+
+<footer>PAYA 3X-UI ULTRA · PAYA PROJECT</footer>
+
+</main>
+</div>
+
+<div id="loading">Connecting to PAYA 3X-UI...</div>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
